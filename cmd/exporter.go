@@ -16,7 +16,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"io/ioutil"
+	"io"
 	"net/http"
 
 	"github.com/prometheus/client_golang/prometheus"
@@ -149,10 +149,10 @@ func (e *Exporter) Scrape() float64 {
 	url := fmt.Sprintf("%s%s", *appConfig.NginxAddress, *appConfig.NginxStatsPath)
 
 	if log.GetLevel() == log.DebugLevel {
-		log.Debugf(url)
+		log.Debug(url)
 	}
 
-	req, err := http.NewRequestWithContext(ctx, "GET", url, nil)
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
 	if err != nil {
 		log.Error(err)
 
@@ -181,7 +181,7 @@ func (e *Exporter) Scrape() float64 {
 		return 0
 	}
 
-	byteValue, err := ioutil.ReadAll(resp.Body)
+	byteValue, err := io.ReadAll(resp.Body)
 	if err != nil {
 		log.Error(err)
 
@@ -195,7 +195,6 @@ func (e *Exporter) Scrape() float64 {
 	data := NginxPushModuleStatistics{}
 
 	err = json.Unmarshal(byteValue, &data)
-
 	if err != nil {
 		log.Error(err)
 

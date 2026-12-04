@@ -1,4 +1,4 @@
-FROM golang:1.17 as build
+FROM golang:1.27 as build
 
 COPY ./cmd /usr/src/nginx-push-stream-module-exporter/cmd
 COPY go.* /usr/src/nginx-push-stream-module-exporter/

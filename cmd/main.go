@@ -12,15 +12,15 @@ limitations under the License.
 */
 package main
 
-// nolint:gosec
+//nolint:gosec
 import (
 	"flag"
 	"net/http"
 	_ "net/http/pprof"
 
 	"github.com/prometheus/client_golang/prometheus"
+	"github.com/prometheus/client_golang/prometheus/collectors/version"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
-	"github.com/prometheus/common/version"
 	log "github.com/sirupsen/logrus"
 )
 

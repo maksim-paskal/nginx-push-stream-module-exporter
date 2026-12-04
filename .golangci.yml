@@ -1,12 +1,35 @@
+version: "2"
 run:
   timeout: 5m
+linters:
+  default: all
+  disable:
+    - funlen
+    - gochecknoglobals
+    - tagliatelle
+    - varnamelen
+  exclusions:
+    generated: lax
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
 issues:
   fix: true
-linters:
-  enable-all: true
-  disable:
-  - exhaustivestruct
-  - gochecknoglobals
-  - funlen
-  - tagliatelle
-  - varnamelen
+formatters:
+  enable:
+    - gci
+    - gofmt
+    - gofumpt
+    - goimports
+  exclusions:
+    generated: lax
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
