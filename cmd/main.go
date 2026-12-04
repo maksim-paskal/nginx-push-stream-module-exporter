@@ -10,17 +10,18 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 */
+
 package main
 
-// nolint:gosec
+//nolint:gosec
 import (
 	"flag"
 	"net/http"
 	_ "net/http/pprof"
 
 	"github.com/prometheus/client_golang/prometheus"
+	"github.com/prometheus/client_golang/prometheus/collectors/version"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
-	"github.com/prometheus/common/version"
 	log "github.com/sirupsen/logrus"
 )
 
@@ -57,5 +58,10 @@ func main() {
 
 	http.Handle(*appConfig.WebTelemetryPath, promhttp.Handler())
 	log.Infoln("Listening on", *appConfig.WebListenAddress)
-	log.Fatal(http.ListenAndServe(*appConfig.WebListenAddress, nil))
+	server := &http.Server{
+		Addr:              *appConfig.WebListenAddress,
+		ReadHeaderTimeout: readHeaderTimeout,
+	}
+
+	log.Fatal(server.ListenAndServe())
 }

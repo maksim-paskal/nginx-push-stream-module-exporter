@@ -1,15 +1,13 @@
-tag=dev
+tag=$(shell git rev-parse --short HEAD)
 
 test:
 	./scripts/validate-license.sh
 	go fmt ./cmd/
 	go mod tidy
 	go test -race ./cmd
-	go run github.com/golangci/golangci-lint/cmd/golangci-lint@latest run -v
+	go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest run -v
 build:
-	docker build --pull . -t paskalmaksim/nginx-push-stream-module-exporter:$(tag)
-push:
-	docker push -t paskalmaksim/nginx-push-stream-module-exporter:$(tag)
+	docker build --pull --push . -t paskalmaksim/nginx-push-stream-module-exporter:$(tag)
 start:
 	docker-compose down && docker-compose up
 clean:

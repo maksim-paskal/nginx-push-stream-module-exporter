@@ -10,6 +10,7 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 */
+
 package main
 
 import (
@@ -18,13 +19,13 @@ import (
 )
 
 type AppConfig struct {
-	Version          string
-	LogLevel         *string
-	LogPretty        *bool
-	WebListenAddress *string
-	WebTelemetryPath *string
-	NginxAddress     *string
-	NginxStatsPath   *string
+	Version          string  `json:"Version"`
+	LogLevel         *string `json:"LogLevel"`
+	LogPretty        *bool   `json:"LogPretty"`
+	WebListenAddress *string `json:"WebListenAddress"`
+	WebTelemetryPath *string `json:"WebTelemetryPath"`
+	NginxAddress     *string `json:"NginxAddress"`
+	NginxStatsPath   *string `json:"NginxStatsPath"`
 }
 
 func (ac *AppConfig) String() string {
