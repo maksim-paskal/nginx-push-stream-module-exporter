@@ -1,4 +1,5 @@
 tag=$(shell git rev-parse --short HEAD)
+platforms=linux/amd64,linux/arm64
 
 test:
 	./scripts/validate-license.sh
@@ -7,7 +8,7 @@ test:
 	go test -race ./cmd
 	go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest run -v
 build:
-	docker build --pull --push . -t paskalmaksim/nginx-push-stream-module-exporter:$(tag)
+	docker buildx build --platform $(platforms) --pull --push . -t paskalmaksim/nginx-push-stream-module-exporter:$(tag)
 start:
 	docker-compose down && docker-compose up
 clean:
