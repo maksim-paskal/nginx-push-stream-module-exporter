@@ -1,11 +1,14 @@
-FROM golang:1.27 as build
+FROM --platform=$BUILDPLATFORM golang:1.27 AS build
+
+ARG TARGETOS
+ARG TARGETARCH
 
 COPY ./cmd /usr/src/nginx-push-stream-module-exporter/cmd
 COPY go.* /usr/src/nginx-push-stream-module-exporter/
 COPY .git /usr/src/nginx-push-stream-module-exporter/
 
-ENV GOOS=linux
-ENV GOARCH=amd64
+ENV GOOS=$TARGETOS
+ENV GOARCH=$TARGETARCH
 ENV CGO_ENABLED=0
 ENV GOFLAGS="-trimpath"
 
